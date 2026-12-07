@@ -46,7 +46,7 @@ const en = {
   },
   e2e: {
     title: 'End to end',
-    kicker: 'AI-native · forward-deployed by habit',
+    kicker: 'AI-native · harness engineering · forward-deployed by habit',
     lead: 'AI made the generalist dangerous again. I have worked every layer, from the database to the store page, and run businesses on top of it. So I can point agents at the whole pipeline, and I know when they are wrong.',
     fde: 'I sit with whoever owns the problem, turn business rules into a spec, build it end to end and stay until it runs in production.',
     lane: 'agents · every stage',
@@ -62,11 +62,15 @@ const en = {
     practices: [
       { title: 'Context engineering', text: 'Living project memory plus 20+ agent skills I wrote, one per domain (audio, dialogue, tech art, performance, rigging, publishing, 3D assets, trailers), so every session starts like a senior on the project.' },
       { title: 'Tools, not chat', text: 'Agents drive the real tools through MCP and CLIs: the Unity Editor, Blender headless, the browser. They compile, run the tests, enter Play Mode, take screenshots and compare.' },
-      { title: 'Verification loops', text: 'Nothing is done until it is checked: tests first on the hard parts (57 on the grappling-hook solver), before-and-after captures, and hooks and permission rules that keep agents out of what they must not touch.' },
+      { title: 'Deterministic harness', text: 'Agents are probabilistic; the harness around them is not. Scripts, hooks, tests and permission rules own side effects and the definition of done: 57 tests on the grappling-hook solver, headless Blender scripts for UV, bake, export and QC. The agent only gets the calls that need taste.' },
       { title: 'Shipped with agents', text: 'My studio’s outreach CRM and social scheduler, first commit to production in under three months: PHP 8.3, MySQL, Preact, IMAP, cron and the YouTube, Instagram, Threads and TikTok APIs.' },
       { title: 'Background agents', text: 'Scheduled agents take the indie busywork: a daily marketing briefing from the calendar and wishlist data, weekly community-post drafts that I review and post by hand.' },
       { title: 'Failure, written down', text: 'An engine-package upgrade made 15 of 77 dialogue choices silently kill the reply, three of them at level ends. I audited all 111 graphs, fixed the cause and wrote it into project memory so no session repeats it.' },
     ] as Practice[],
+    radar: {
+      label: 'On my radar',
+      text: 'How the people who shaped the craft are wiring AI into their pipelines. Linus Torvalds treats it as a tool and keeps whoever submits the patch accountable for the code. Uncle Bob swaps line-by-line review for a gauntlet of tests around his agents. Both land where I do: agents explore, deterministic gates decide.',
+    },
     results: [
       { value: '20+', label: 'agent skills I wrote and maintain' },
       { value: '2', label: 'companies founded, one acquired' },
@@ -243,7 +247,7 @@ const pt: typeof en = {
   },
   e2e: {
     title: 'Ponta a ponta',
-    kicker: 'IA no fluxo · forward-deployed por hábito',
+    kicker: 'IA no fluxo · harness engineering · forward-deployed por hábito',
     lead: 'A IA deixou o generalista perigoso de novo. Já trabalhei em toda camada, do banco de dados à página da loja, e tive negócio em cima disso. Então consigo apontar agentes pro pipeline inteiro, e sei quando eles erram.',
     fde: 'Sento com quem é dono do problema, transformo regra de negócio em spec, construo de ponta a ponta e fico até rodar em produção.',
     lane: 'agentes · em toda etapa',
@@ -259,11 +263,15 @@ const pt: typeof en = {
     practices: [
       { title: 'Engenharia de contexto', text: 'Memória viva do projeto e mais de 20 skills de agente que eu escrevi, uma por domínio (áudio, diálogo, tech art, performance, rig, publishing, assets 3D, trailer), pra toda sessão começar como um sênior do projeto.' },
       { title: 'Ferramenta, não chat', text: 'Agentes operam as ferramentas de verdade por MCP e CLI: o Unity Editor, o Blender headless, o navegador. Compilam, rodam os testes, entram em Play Mode, tiram print e comparam.' },
-      { title: 'Loop de verificação', text: 'Nada tá pronto até ser checado: teste primeiro nas partes difíceis (57 no solver do gancho), captura de antes e depois, e hooks e regras de permissão que mantêm o agente longe do que ele não pode mexer.' },
+      { title: 'Harness determinístico', text: 'O agente é probabilístico; o harness em volta dele não. Scripts, hooks, testes e regras de permissão mandam nos efeitos colaterais e no que conta como pronto: 57 testes no solver do gancho, scripts de Blender headless pra UV, bake, export e QC. Pro agente só vai o que pede gosto.' },
       { title: 'Entregue com agentes', text: 'O CRM de outreach e o agendador de redes do meu estúdio, do primeiro commit à produção em menos de três meses: PHP 8.3, MySQL, Preact, IMAP, cron e as APIs do YouTube, Instagram, Threads e TikTok.' },
       { title: 'Agentes em segundo plano', text: 'Agentes agendados cuidam do trampo chato de indie: briefing diário de marketing a partir do calendário e das wishlists, rascunhos semanais de post pra comunidade que eu reviso e posto na mão.' },
       { title: 'Falha documentada', text: 'Um upgrade de pacote da engine fez 15 de 77 escolhas de diálogo matarem a resposta em silêncio, três delas em fim de fase. Auditei os 111 grafos, corrigi a causa e registrei na memória do projeto pra nenhuma sessão repetir.' },
     ],
+    radar: {
+      label: 'No meu radar',
+      text: 'Como quem moldou o ofício está ligando IA no pipeline. Linus Torvalds trata como ferramenta e deixa quem envia o patch responsável pelo código. Uncle Bob troca a revisão linha a linha por uma bateria de testes em volta dos agentes. Os dois chegam onde eu cheguei: o agente explora, porta determinística decide.',
+    },
     results: [
       { value: '20+', label: 'skills de agente que escrevi e mantenho' },
       { value: '2', label: 'empresas fundadas, uma adquirida' },
