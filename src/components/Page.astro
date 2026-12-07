@@ -30,13 +30,13 @@ const hand = [[6, 6], [6, 3], [3, 1], [1, 5], [5, 5], [5, 2]];
     <meta property="og:title" content={t.meta.title} />
     <meta property="og:description" content={t.meta.description} />
     <meta property="og:image" content={`${Astro.site}media/mangut-bullet.jpg`} />
-    <meta name="theme-color" content="#f5f5f2" />
+    <meta name="theme-color" content="#f6f6f3" />
     <link rel="alternate" hreflang="en" href={`${Astro.site}`} />
     <link rel="alternate" hreflang="pt-BR" href={`${Astro.site}pt/`} />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet" />
   </head>
   <body>
     <header class="bar">
@@ -222,17 +222,18 @@ const hand = [[6, 6], [6, 3], [3, 1], [1, 5], [5, 5], [5, 2]];
 
     <style is:global>
       :root {
-        --paper: #f5f5f2; --paper-2: #ebebe6; --ink: #16171a; --ink-2: #3d4047; --muted: #6b6e76;
-        --grid: rgba(22, 23, 26, .03); --rule: rgba(22, 23, 26, .12);
-        --red: #c43f28; --gizmo: #1a7f57; --gizmo-hi: #2fb37a; --gold: #e6c36a;
-        --panel: #22252a; --panel-2: #2d3036; --panel-3: #17191c; --panel-ink: #e4e6ea; --panel-dim: #a9adb5; --panel-muted: #8c9099;
-        --display: 'Bricolage Grotesque', 'Helvetica Neue', sans-serif; --mono: 'IBM Plex Mono', ui-monospace, monospace;
+        --paper: #f6f6f3; --paper-2: #ecece7; --ink: #121418; --ink-2: #394049; --muted: #66707b;
+        --grid: rgba(18, 20, 24, .03); --rule: rgba(18, 20, 24, .12);
+        --red: #c23b22; --gizmo: #16784f; --gizmo-hi: #34b980; --gold: #e6c36a;
+        --panel: #1b1f26; --panel-2: #262b34; --panel-3: #13161b; --panel-ink: #e3e6eb; --panel-dim: #a7aeb9; --panel-muted: #8a919c;
+        --tight: 88%;
+        --display: 'Instrument Sans', 'Helvetica Neue', sans-serif; --mono: 'JetBrains Mono', ui-monospace, monospace;
         --gutter: clamp(16px, 4vw, 48px); --max: 1240px;
       }
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; }
       body {
-        margin: 0; color: var(--ink); font: 400 16px/1.6 var(--display); font-optical-sizing: auto; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+        margin: 0; color: var(--ink); font: 400 16.5px/1.6 var(--display); -webkit-font-smoothing: antialiased; overflow-x: hidden;
         background-color: var(--paper);
       }
       /* quadriculado só no topo, sumindo pra baixo: textura sem poluir a leitura */
@@ -250,24 +251,24 @@ const hand = [[6, 6], [6, 3], [3, 1], [1, 5], [5, 5], [5, 2]];
       .bar { position: sticky; top: 0; z-index: 20; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
         padding: 10px var(--gutter); background: var(--ink); color: var(--paper); font: 500 12px/1 var(--mono); }
       .scene { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
-      .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gizmo-hi); box-shadow: 0 0 0 3px rgba(47,179,122,.25); }
+      .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gizmo-hi); box-shadow: 0 0 0 3px rgba(52,185,128,.25); }
       .bar nav { display: flex; gap: 4px; }
       .bar nav a { text-decoration: none; padding: 7px 12px; border-radius: 4px; color: var(--panel-dim); transition: background .15s, color .15s; }
       .bar nav a:hover { background: var(--panel); color: var(--paper); }
       .bar-right { display: flex; justify-content: flex-end; align-items: center; gap: 14px; }
-      .lang { text-decoration: none; border: 1px solid #3e4249; color: var(--paper); padding: 6px 10px; border-radius: 4px; font-weight: 600; transition: border-color .15s, background .15s; }
+      .lang { text-decoration: none; border: 1px solid #323843; color: var(--paper); padding: 6px 10px; border-radius: 4px; font-weight: 600; transition: border-color .15s, background .15s; }
       .lang:hover { border-color: var(--paper); background: var(--panel); }
 
       /* hero */
       .hero { max-width: var(--max); margin: 0 auto; padding: clamp(40px, 7vw, 88px) var(--gutter) 0; display: grid; grid-template-columns: 1fr; gap: 24px; }
       .role { font: 500 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--red); margin: 0 0 18px; }
-      h1 { margin: 0; font-weight: 700; font-size: clamp(56px, 12vw, 150px); line-height: .88; letter-spacing: -.035em; font-variation-settings: 'opsz' 96; }
+      h1 { margin: 0; font-weight: 700; font-stretch: var(--tight); font-size: clamp(56px, 12vw, 150px); line-height: .9; letter-spacing: -.03em; }
       h1 > span { display: block; white-space: nowrap; }
       h1 .ch { font-style: normal; }
-      h1 .last { font-weight: 300; font-style: normal; letter-spacing: -.04em; padding-left: .4em; }
+      h1 .last { font-weight: 400; font-stretch: 100%; font-style: normal; letter-spacing: -.035em; padding-left: .4em; color: var(--ink-2); }
       .lead { font-size: clamp(21px, 2.1vw, 27px); line-height: 1.25; font-weight: 600; letter-spacing: -.01em; max-width: 24ch; margin: 36px 0 12px; }
       .sub { color: var(--ink-2); max-width: 46ch; margin: 0; }
-      .hero-sim { position: relative; height: clamp(320px, 46vw, 520px); border: 1px solid var(--rule); background: rgba(245,245,242,.6); }
+      .hero-sim { position: relative; height: clamp(320px, 46vw, 520px); border: 1px solid var(--rule); background: rgba(246,246,243,.6); }
       .creds { grid-column: 1 / -1; margin: 24px 0 0; border-top: 1px solid var(--ink); display: grid; gap: 0; }
       .creds div { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
       .creds dt { font: 500 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
@@ -284,7 +285,7 @@ const hand = [[6, 6], [6, 3], [3, 1], [1, 5], [5, 5], [5, 2]];
 
       /* seções */
       main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
-      .section { display: flex; align-items: baseline; gap: 16px; margin: clamp(88px, 11vw, 144px) 0 0; padding-top: 16px; border-top: 1px solid var(--ink);
+      .section { display: flex; font-stretch: var(--tight); align-items: baseline; gap: 16px; margin: clamp(88px, 11vw, 144px) 0 0; padding-top: 16px; border-top: 1px solid var(--ink);
         font-size: clamp(32px, 4.2vw, 56px); font-weight: 700; letter-spacing: -.03em; line-height: 1; scroll-margin-top: 60px; }
       .section span { font: 500 12px/1 var(--mono); color: var(--muted); letter-spacing: .1em; }
 
@@ -308,7 +309,7 @@ const hand = [[6, 6], [6, 3], [3, 1], [1, 5], [5, 5], [5, 2]];
       .insp-link:hover { background: var(--red); }
 
       .case-main { min-width: 0; }
-      .case-main h3 { margin: 0; font-size: clamp(40px, 5vw, 72px); font-weight: 700; letter-spacing: -.035em; line-height: .95; }
+      .case-main h3 { margin: 0; font-stretch: var(--tight); font-size: clamp(40px, 5vw, 72px); font-weight: 700; letter-spacing: -.035em; line-height: .95; }
       .pitch { font-size: clamp(19px, 1.8vw, 23px); line-height: 1.3; font-weight: 500; letter-spacing: -.01em; max-width: 34ch; margin: 16px 0 32px; color: var(--ink-2); }
 
       .media { position: relative; margin: 0 0 36px; background: var(--ink); border-radius: 2px; }
@@ -322,7 +323,7 @@ const hand = [[6, 6], [6, 3], [3, 1], [1, 5], [5, 5], [5, 2]];
       .gallery img { display: block; width: 100%; height: 100%; object-fit: cover; }
       .g-main { aspect-ratio: 16 / 9; }
       .g-tile { position: relative; margin: 0; aspect-ratio: 4 / 3; overflow: hidden; }
-      .g-tile span { position: absolute; left: 8px; bottom: 8px; font: 600 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--paper); background: rgba(22,23,26,.75); padding: 5px 7px; border-radius: 3px; }
+      .g-tile span { position: absolute; left: 8px; bottom: 8px; font: 600 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--paper); background: rgba(18,20,24,.75); padding: 5px 7px; border-radius: 3px; }
       .g-tile img { transition: transform .5s cubic-bezier(.2,.8,.2,1); }
       .g-tile:hover img { transform: scale(1.04); }
       @media (min-width: 640px) { .gallery { grid-template-columns: repeat(3, 1fr); } .g-main { grid-column: 1 / -1; } }
@@ -332,7 +333,7 @@ const hand = [[6, 6], [6, 3], [3, 1], [1, 5], [5, 5], [5, 2]];
       .hand { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; padding-bottom: clamp(28px, 4vw, 44px); }
       .felt-stats { margin: 0; display: grid; grid-template-columns: 1fr; gap: 0; border-top: 1px solid rgba(246,245,241,.25); }
       .felt-stats div { display: flex; flex-direction: column-reverse; padding: 18px 0 0; }
-      .felt-stats dd { margin: 0; font-weight: 700; letter-spacing: -.035em; line-height: .9; font-size: clamp(44px, 5vw, 68px); }
+      .felt-stats dd { margin: 0; font-stretch: var(--tight); font-weight: 700; letter-spacing: -.035em; line-height: .9; font-size: clamp(44px, 5vw, 68px); }
       .felt-stats .hero-stat dd { font-size: clamp(72px, 11vw, 140px); color: var(--gold); }
       .felt-stats dt { font: 500 11px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: rgba(246,245,241,.7); margin-top: 8px; }
       @media (min-width: 760px) {
@@ -363,7 +364,7 @@ const hand = [[6, 6], [6, 3], [3, 1], [1, 5], [5, 5], [5, 2]];
 
       .results { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin-top: 40px; border-top: 1px solid var(--ink); }
       .results div { padding: 16px 16px 0 0; }
-      .results strong { display: block; font-size: clamp(32px, 3.4vw, 44px); font-weight: 700; letter-spacing: -.03em; line-height: 1; }
+      .results strong { display: block; font-stretch: var(--tight); font-size: clamp(32px, 3.4vw, 44px); font-weight: 700; letter-spacing: -.03em; line-height: 1; }
       .results span { font: 400 12px/1.4 var(--mono); color: var(--muted); }
 
       /* ponta a ponta: grafo de nós do pipeline, com a caixa de seleção verde dos agentes em volta */
@@ -380,7 +381,7 @@ const hand = [[6, 6], [6, 3], [3, 1], [1, 5], [5, 5], [5, 2]];
       }
 
       .graph { --gap: 28px; position: relative; margin: 56px 0 0; padding: 44px clamp(14px, 2vw, 26px) clamp(18px, 2.4vw, 28px);
-        border: 1.5px dashed var(--gizmo); background: rgba(26,127,87,.035); }
+        border: 1.5px dashed var(--gizmo); background: rgba(22,120,79,.035); }
       .graph-tag { position: absolute; top: -13px; left: 18px; margin: 0; display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; max-width: calc(100% - 36px);
         background: var(--ink); color: var(--paper); font: 500 11px/1 var(--mono); border-radius: 3px; white-space: nowrap; overflow: hidden; }
       .graph-tag em { font-style: normal; color: var(--panel-muted); overflow: hidden; text-overflow: ellipsis; }
@@ -412,7 +413,7 @@ const hand = [[6, 6], [6, 3], [3, 1], [1, 5], [5, 5], [5, 2]];
       @keyframes node-on { from { opacity: 0; transform: translateY(8px); } }
       @media (max-width: 639px) { .graph-tag em { display: none; } }
 
-      .e2e-sub { margin: 80px 0 0; font-size: clamp(24px, 2.8vw, 34px); font-weight: 700; letter-spacing: -.025em; line-height: 1.1; }
+      .e2e-sub { margin: 80px 0 0; font-stretch: var(--tight); font-size: clamp(24px, 2.8vw, 34px); font-weight: 700; letter-spacing: -.025em; line-height: 1.1; }
       .practices { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 32px 40px; }
       .practices li { border-top: 1px solid var(--ink); padding-top: 14px; }
       .p-n { display: block; margin-bottom: 10px; font: 500 11px/1 var(--mono); color: var(--red); }
@@ -432,7 +433,7 @@ const hand = [[6, 6], [6, 3], [3, 1], [1, 5], [5, 5], [5, 2]];
       /* números do topo */
       .stats { display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 36px 0 0; }
       .stats div { display: flex; flex-direction: column; }
-      .stats dd { margin: 0; font-size: clamp(36px, 3.8vw, 52px); font-weight: 700; letter-spacing: -.035em; line-height: .95; }
+      .stats dd { margin: 0; font-stretch: var(--tight); font-size: clamp(36px, 3.8vw, 52px); font-weight: 700; letter-spacing: -.035em; line-height: .95; }
       .stats div:nth-child(2) dd { color: var(--red); }
       .stats dt { font: 500 11px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-top: 6px; }
 
@@ -445,7 +446,7 @@ const hand = [[6, 6], [6, 3], [3, 1], [1, 5], [5, 5], [5, 2]];
       .timeline::after { height: calc(var(--p, 0) * 100%); background: var(--red); transition: height .15s linear; }
       .job::after { content: ''; position: absolute; left: 0; top: 33px; width: 10px; height: 10px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); z-index: 1; transition: background .3s, border-color .3s; }
       .job.passed::after { border-color: var(--red); }
-      .job.current::after { background: var(--red); border-color: var(--red); box-shadow: 0 0 0 5px rgba(196,63,40,.16); }
+      .job.current::after { background: var(--red); border-color: var(--red); box-shadow: 0 0 0 5px rgba(194,59,34,.16); }
       .job.in { opacity: 1; transform: none; }
       .j-years { margin: 0; font: 500 12px/1.6 var(--mono); color: var(--muted); padding-top: 4px; }
       .job.current .j-years { color: var(--red); }

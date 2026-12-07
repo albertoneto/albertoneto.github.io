@@ -39,7 +39,7 @@ const { hint } = Astro.props;
   let drag = false, mx = 0, my = 0, visible = true, frame = 0;
 
   function css(name: string) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
-  const col = { ink: css('--ink') || '#16171a', red: css('--red') || '#c43f28', giz: css('--gizmo') || '#1a7f57', muted: css('--muted') || '#6b6e76' };
+  const col = { ink: css('--ink') || '#121418', red: css('--red') || '#c23b22', giz: css('--gizmo') || '#16784f', muted: css('--muted') || '#66707b' };
 
   function resize() {
     const dpr = Math.min(devicePixelRatio || 1, 2);
