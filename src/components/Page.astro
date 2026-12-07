@@ -44,6 +44,7 @@ const hand = [[6, 6], [6, 3], [3, 1], [1, 5], [5, 5], [5, 2]];
     <header class="bar">
       <a class="scene" href={home}><span class="dot"></span>Alberto Assumpção</a>
       <nav>
+        <a href="#e2e">{t.nav.e2e}</a>
         <a href="#work">{t.nav.work}</a>
         <a href="#experience">{t.nav.more}</a>
         <a href="#contact">{t.nav.contact}</a>
@@ -73,11 +74,46 @@ const hand = [[6, 6], [6, 3], [3, 1], [1, 5], [5, 5], [5, 2]];
       <dl class="creds reveal" style="--d:5">
         <div><dt>{t.hero.shippedAt}</dt><dd>{companies.map((c) => <span>{c}</span>)}</dd></div>
         <div><dt>{t.hero.platforms}</dt><dd>{platforms.map((p) => <span>{p}</span>)}</dd></div>
+        <div class="creds-ai"><dt>{t.hero.aiStack}</dt><dd>{t.hero.aiTools.map((p) => <span>{p}</span>)}</dd></div>
       </dl>
     </section>
 
     <main>
-      <h2 class="section" id="work"><span>01</span>{t.workTitle}</h2>
+      <h2 class="section" id="e2e"><span>01</span>{t.e2e.title}</h2>
+      <div class="e2e">
+        <div class="e2e-intro reveal-in">
+          <p class="e2e-kicker">{t.e2e.kicker}</p>
+          <p class="e2e-lead">{t.e2e.lead}</p>
+          <p class="e2e-fde">{t.e2e.fde}</p>
+        </div>
+
+        <div class="graph reveal-in">
+          <p class="graph-tag"><span class="dot"></span>{t.e2e.lane}<em>{t.hero.aiTools.join(' · ')}</em></p>
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <ol class="nodes">
+            {t.e2e.stages.map((s, i) => (
+              <li class="node" style={`--i:${i}`}>
+                <header><span class="port in"></span><b>{s.title}</b><em>{String(i + 1).padStart(2, '0')}</em><span class="port out"></span></header>
+                <p>{s.text}</p>
+                <ul class="tags">{s.tags.map((g) => <li>{g}</li>)}</ul>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <h3 class="e2e-sub reveal-in">{t.e2e.practiceTitle}</h3>
+        <ol class="practices reveal-in">
+          {t.e2e.practices.map((p, i) => (
+            <li style={`--i:${i}`}><span class="p-n">{String(i + 1).padStart(2, '0')}</span><h4>{p.title}</h4><p>{p.text}</p></li>
+          ))}
+        </ol>
+
+        <div class="results reveal-in">
+          {t.e2e.results.map((r) => (<div><strong>{r.value}</strong><span>{r.label}</span></div>))}
+        </div>
+      </div>
+
+      <h2 class="section" id="work"><span>02</span>{t.workTitle}</h2>
 
       {t.cases.map((c, i) => (
         <article class="case" id={c.id}>
@@ -145,7 +181,7 @@ const hand = [[6, 6], [6, 3], [3, 1], [1, 5], [5, 5], [5, 2]];
         </article>
       ))}
 
-      <h2 class="section" id="experience"><span>02</span>{t.moreTitle}</h2>
+      <h2 class="section" id="experience"><span>03</span>{t.moreTitle}</h2>
       <ol class="timeline">
         {t.jobs.map((j) => (
           <li class={j.current ? 'job current' : 'job'}>
@@ -163,7 +199,7 @@ const hand = [[6, 6], [6, 3], [3, 1], [1, 5], [5, 5], [5, 2]];
       </ol>
       <p class="edu">{t.education}</p>
 
-      <h2 class="section" id="contact"><span>03</span>{t.contact.title}</h2>
+      <h2 class="section" id="contact"><span>04</span>{t.contact.title}</h2>
       <div class="contact">
         <p class="contact-meta"><span>{t.contact.location}</span><span>{t.contact.languages}</span></p>
         <ul class="links">
@@ -181,7 +217,7 @@ const hand = [[6, 6], [6, 3], [3, 1], [1, 5], [5, 5], [5, 2]];
     <script>
       // Revela os cases ao entrar na tela.
       const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
-      document.querySelectorAll('.case, .job, .contact').forEach((n) => io.observe(n));
+      document.querySelectorAll('.case, .job, .contact, .reveal-in').forEach((n) => io.observe(n));
     </script>
 
     <style is:global>
@@ -327,6 +363,71 @@ const hand = [[6, 6], [6, 3], [3, 1], [1, 5], [5, 5], [5, 2]];
       .results strong { display: block; font-size: clamp(36px, 4.4vw, 56px); font-weight: 800; letter-spacing: -.04em; line-height: 1; }
       .results span { font: 400 12px/1.4 var(--mono); color: var(--muted); }
 
+      /* ponta a ponta: grafo de nós do pipeline, com a caixa de seleção verde dos agentes em volta */
+      .reveal-in { opacity: 0; transform: translateY(16px); transition: opacity .7s, transform .7s cubic-bezier(.2,.8,.2,1); }
+      .reveal-in.in { opacity: 1; transform: none; }
+      .e2e { margin-top: 32px; }
+      .e2e-intro { display: grid; gap: 16px; }
+      .e2e-kicker { margin: 0; font: 500 12px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--gizmo); }
+      .e2e-lead { margin: 0; max-width: 38ch; font-size: clamp(22px, 2.5vw, 32px); line-height: 1.2; font-weight: 600; letter-spacing: -.015em; }
+      .e2e-fde { margin: 0; max-width: 56ch; padding-left: 14px; border-left: 2px solid var(--gizmo); color: var(--ink-2); }
+      @media (min-width: 960px) {
+        .e2e-intro { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: 48px; align-items: end; }
+        .e2e-kicker { grid-column: 1 / -1; }
+      }
+
+      .graph { --gap: 28px; position: relative; margin: 56px 0 0; padding: 44px clamp(14px, 2vw, 26px) clamp(18px, 2.4vw, 28px);
+        border: 1.5px dashed var(--gizmo); background: rgba(31,174,108,.04); }
+      .graph-tag { position: absolute; top: -13px; left: 18px; margin: 0; display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; max-width: calc(100% - 36px);
+        background: var(--ink); color: var(--paper); font: 500 11px/1 var(--mono); border-radius: 3px; white-space: nowrap; overflow: hidden; }
+      .graph-tag em { font-style: normal; color: #8f887c; overflow: hidden; text-overflow: ellipsis; }
+      .nodes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: var(--gap); }
+      .node { --c: var(--red); position: relative; display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px;
+        box-shadow: 0 1px 0 #0001, 0 16px 30px -24px #0007; }
+      .node:nth-child(3n+2) { --c: var(--gizmo); } .node:nth-child(3n) { --c: var(--blue); }
+      .node header { position: relative; display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-top: 3px solid var(--c); border-radius: 6px 6px 0 0;
+        background: #2a2825; color: #e8e2d6; font: 600 12px/1 var(--mono); }
+      .node header em { margin-left: auto; font-style: normal; font-weight: 500; color: #8f887c; }
+      .port { position: absolute; top: 50%; width: 10px; height: 10px; border-radius: 50%; background: var(--paper); border: 2px solid var(--c); transform: translateY(-50%); }
+      .port.in { left: -6px; } .port.out { right: -6px; }
+      .node > p { margin: 0; padding: 12px 14px 0; color: var(--ink-2); font-size: 15px; line-height: 1.5; }
+      .node .tags { margin: auto 0 0; padding: 12px 14px 14px; }
+      /* fios entre nós: vertical numa coluna, horizontal em linha */
+      .node:not(:last-child)::after { content: ''; position: absolute; left: 22px; top: 100%; width: 2px; height: calc(var(--gap) + 2px); background: var(--ink); }
+      .node:not(:last-child)::before { content: ''; position: absolute; z-index: 2; left: 19px; top: 100%; width: 8px; height: 8px; border-radius: 50%; background: var(--gizmo);
+        opacity: 0; animation: packet-y 2.6s linear infinite; animation-delay: calc(var(--i) * .45s); }
+      @keyframes packet-y { 0% { opacity: 0; transform: translateY(-2px); } 15%, 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(calc(var(--gap) - 6px)); } }
+      @keyframes packet-x { 0% { opacity: 0; transform: translateX(-2px); } 15%, 80% { opacity: 1; } 100% { opacity: 0; transform: translateX(calc(var(--gap) - 6px)); } }
+      @media (min-width: 640px) {
+        .nodes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .node:not(:last-child)::after { left: 100%; top: 17px; width: calc(var(--gap) + 2px); height: 2px; }
+        .node:not(:last-child)::before { left: 100%; top: 14px; animation-name: packet-x; }
+        .node:nth-child(2n)::after, .node:nth-child(2n)::before { display: none; }
+      }
+      @media (min-width: 1000px) {
+        .graph { --gap: 40px; }
+        .nodes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .node:nth-child(2n)::after, .node:nth-child(2n)::before { display: block; }
+        .node:nth-child(3n)::after, .node:nth-child(3n)::before { display: none; }
+      }
+      .graph.in .node { animation: node-on .6s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--i) * 110ms + 150ms); }
+      @keyframes node-on { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+      @media (max-width: 639px) { .graph-tag em { display: none; } }
+
+      .e2e-sub { margin: 80px 0 0; font-size: clamp(28px, 3.6vw, 44px); font-weight: 800; letter-spacing: -.035em; line-height: 1; }
+      .practices { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 32px 40px; }
+      .practices li { border-top: 2px solid var(--ink); padding-top: 14px; }
+      .p-n { display: block; margin-bottom: 10px; font: 500 11px/1 var(--mono); color: var(--red); }
+      .practices h4 { margin: 0 0 8px; font: 700 21px/1.15 var(--display); letter-spacing: -.015em; text-transform: none; color: var(--ink); }
+      .practices p { margin: 0; color: var(--ink-2); font-size: 15px; }
+      @media (min-width: 720px) { .practices { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (min-width: 1100px) { .practices { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+      .e2e .results { margin-top: 64px; }
+
+      .creds-ai dt { color: var(--gizmo) !important; }
+      .creds-ai dd span { display: inline-flex; align-items: center; gap: 8px; }
+      .creds-ai dd span::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--gizmo); }
+
       /* números do topo */
       .stats { display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 36px 0 0; }
       .stats div { display: flex; flex-direction: column; }
@@ -375,7 +476,8 @@ const hand = [[6, 6], [6, 3], [3, 1], [1, 5], [5, 5], [5, 2]];
       }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
-        .reveal, .case, .job, .contact { animation: none; opacity: 1; transform: none; transition: none; }
+        .reveal, .case, .job, .contact, .reveal-in, .graph.in .node { animation: none; opacity: 1; transform: none; transition: none; }
+        .node::before { display: none !important; }
       }
     </style>
   </body>

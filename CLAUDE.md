@@ -15,6 +15,7 @@ Site pessoal. Prazo do pacote: 20/12/2026.
 - **Stack:** Astro 7, estático, deploy por `.github/workflows/deploy.yml` (withastro/action, Node 22). Node local precisa ser >= 22.23.4; com Node antigo, `npx -y node@22 node_modules/astro/bin/astro.mjs <cmd>`.
 - **Idiomas:** EN em `/`, PT em `/pt/`. Todo texto vive em `src/i18n/content.ts`, nas duas línguas.
 - **Visual:** "debug view de engine": papel quadriculado claro, tinta preta, vermelho de sinal, verde de gizmo. Bricolage Grotesque + IBM Plex Mono. Hero com corda verlet desenhada como gizmo de física. Cada case tem painel tipo Inspector; experiência como linha do tempo; contato só com local, idiomas e links.
+- **Ponta a ponta (seção 01, dez/2026):** posicionamento AI-native + generalista de ponta a ponta (negócio, produto e regras, backend e dados, clientes, CI/CD e infra leve, time), num grafo de nós dentro da caixa de seleção verde "agentes · em toda etapa", mais "Como eu trabalho com agentes" (6 práticas) e 3 números. Vocabulário que recrutador procura: engenharia de contexto, MCP, loop de verificação, agentes agendados, falha documentada, forward-deployed. **Provas concretas de IA só de projetos próprios** (Mangut, CRM do estúdio, skills e ferramentas dele). Da 762 só o genérico "como o time trabalha com IA": nada do pipeline de lá, nem pessoas, nem usuários.
 - **Mangut:** estúdio paralelo (Pink Mango, lança 2027 em Steam e Xbox).
 - **Cases profundos:**
   1. Mangut: física custom, solver do gancho testado, speedrun/Steam, Build & Ship.

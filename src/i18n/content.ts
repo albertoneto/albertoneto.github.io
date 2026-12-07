@@ -15,21 +15,24 @@ export type Case = {
   link?: { href: string; label: string };
 };
 
+export type Stage = { title: string; text: string; tags: string[] };
+export type Practice = { title: string; text: string };
+
 export type Job = { years: string; role: string; org: string; text: string; tags?: string[]; current?: boolean };
 
 const en = {
   meta: {
     title: 'Alberto Assumpção · Tech Lead, Unity & C#',
     description:
-      'Tech lead with 10+ years in Unity and C#. 5 shipped titles and 20M+ players across mobile, PC, console and VR.',
+      'AI-native tech lead with 10+ years in Unity and C#, end to end from database to business. 5 shipped titles, 20M+ players, two companies founded.',
   },
-  nav: { work: 'Work', more: 'Experience', contact: 'Contact', cv: 'CV', cvFile: '/cv/Alberto-Assumpcao-CV-en.pdf', switchLabel: 'PT', switchHref: '/pt/' },
+  nav: { e2e: 'End to end', work: 'Work', more: 'Experience', contact: 'Contact', cv: 'CV', cvFile: '/cv/Alberto-Assumpcao-CV-en.pdf', switchLabel: 'PT', switchHref: '/pt/' },
   hero: {
-    role: 'Tech Lead · Unity & C# · Game Architecture',
+    role: 'Tech Lead · Unity & C# · AI-native',
     first: 'Alberto',
     last: 'Assumpção',
     lead: 'I build games, and the teams that build them.',
-    sub: 'Tech lead with 10+ years in Unity and C#. From a multiplayer dominoes game on Netflix Games to a hand-made physics engine for my own platformer.',
+    sub: 'Tech lead with 10+ years in Unity and C#. I have worked every layer, from the database to the store page, and run two businesses on top. Today AI agents work every step with me.',
     hint: 'drag the hook',
     stats: [
       { value: '10+', label: 'years in Unity & C#' },
@@ -38,6 +41,37 @@ const en = {
     ],
     shippedAt: 'Worked at',
     platforms: 'Shipped on',
+    aiStack: 'AI stack',
+    aiTools: ['Claude Code', 'MCP', 'Agent skills', 'Hooks', 'Scheduled agents'],
+  },
+  e2e: {
+    title: 'End to end',
+    kicker: 'AI-native · forward-deployed by habit',
+    lead: 'AI made the generalist dangerous again. I have worked every layer, from the database to the store page, and run businesses on top of it. So I can point agents at the whole pipeline, and I know when they are wrong.',
+    fde: 'I sit with whoever owns the problem, turn business rules into a spec, build it end to end and stay until it runs in production.',
+    lane: 'agents · every stage',
+    stages: [
+      { title: 'Business', text: 'Co-founded a coupon e-commerce that was acquired, then founded a game studio. Fundraising, platform deals, product and director roles.', tags: ['2× founder', 'Acquired', 'ID@Xbox', 'Fundraising'] },
+      { title: 'Product & rules', text: 'I pick up business rules fast and turn them into specs a team, or an agent, can build from. Comfortable trading scope with directors and leads.', tags: ['Specs', 'Scope', 'Stakeholders'] },
+      { title: 'Backend & data', text: 'Real-time Node.js servers, PHP and MySQL apps, WebSocket relays, game economies, IMAP and social media APIs.', tags: ['Node.js', 'PHP', 'MySQL', 'WebSocket', 'APIs'] },
+      { title: 'Clients', text: 'Unity and C# for 10+ years across mobile, desktop, console, VR and live projection, plus web front ends.', tags: ['Unity · C#', 'iOS · Android', 'Steam · Xbox', 'Quest', 'Web'] },
+      { title: 'CI/CD & infra', text: 'Light infra and CI/CD that ship: automated tests, one-click build and upload to Steam, static and Node deploys, cron jobs.', tags: ['CI/CD', 'GitHub Actions', 'steamcmd', 'Heroku'] },
+      { title: 'Team', text: 'Tech lead today: architecture, engineering standards, how the team works with AI, and the bridge between design, production and code.', tags: ['Tech lead', 'Architecture', 'AI workflow'] },
+    ] as Stage[],
+    practiceTitle: 'How I work with agents',
+    practices: [
+      { title: 'Context engineering', text: 'Living project memory plus 20+ agent skills I wrote, one per domain (audio, dialogue, tech art, performance, rigging, publishing, 3D assets, trailers), so every session starts like a senior on the project.' },
+      { title: 'Tools, not chat', text: 'Agents drive the real tools through MCP and CLIs: the Unity Editor, Blender headless, the browser. They compile, run the tests, enter Play Mode, take screenshots and compare.' },
+      { title: 'Verification loops', text: 'Nothing is done until it is checked: tests first on the hard parts (57 on the grappling-hook solver), before-and-after captures, and hooks and permission rules that keep agents out of what they must not touch.' },
+      { title: 'Shipped with agents', text: 'My studio’s outreach CRM and social scheduler, first commit to production in under three months: PHP 8.3, MySQL, Preact, IMAP, cron and the YouTube, Instagram, Threads and TikTok APIs.' },
+      { title: 'Background agents', text: 'Scheduled agents take the indie busywork: a daily marketing briefing from the calendar and wishlist data, weekly community-post drafts that I review and post by hand.' },
+      { title: 'Failure, written down', text: 'An engine-package upgrade made 15 of 77 dialogue choices silently kill the reply, three of them at level ends. I audited all 111 graphs, fixed the cause and wrote it into project memory so no session repeats it.' },
+    ] as Practice[],
+    results: [
+      { value: '20+', label: 'agent skills I wrote and maintain' },
+      { value: '2', label: 'companies founded, one acquired' },
+      { value: 'MCP', label: 'Unity, Blender and the browser wired to agents' },
+    ],
   },
   workTitle: 'Selected work',
   cases: [
@@ -156,9 +190,9 @@ const en = {
   moreTitle: 'Experience',
   jobs: [
     { years: '2025 — now', role: 'Technical Lead', org: '762 Interactive', current: true,
-      text: 'Lead the technical direction of a strategy game in development: architecture, engineering standards, and the bridge between design, production and code. Still hands-on in Unity.', tags: ['Unity 6', 'Architecture', 'Team lead'] },
+      text: 'Lead the technical direction of a strategy game in development: architecture, engineering standards, how the team works with AI agents, and the bridge between design, production and code. Still hands-on in Unity.', tags: ['Unity 6', 'Architecture', 'Team lead', 'AI workflow'] },
     { years: '2022 — 2025', role: 'Founder, developer & director', org: 'Pink Mango',
-      text: 'Took Mangut from zero to Steam: every core system in Unity, plus roadmap, creative direction and fundraising.', tags: ['Steam', 'Xbox', 'Production'] },
+      text: 'Took Mangut from zero to Steam: every core system in Unity, plus roadmap, creative direction and fundraising. AI agents in the loop for code, tools, tests and marketing ops.', tags: ['Steam', 'Xbox', 'Production', 'AI agents'] },
     { years: '2023', role: 'Unity C# developer', org: 'Metaversando',
       text: 'Architected a multiplayer, cross-platform communication platform with voice chat, screen sharing and custom avatars, bridging Web and Meta Quest 2.', tags: ['Multiplayer', 'VR', 'Web'] },
     { years: '2020 — 2023', role: 'Unity C# developer', org: 'Okoto Studio',
@@ -172,12 +206,12 @@ const en = {
     { years: '2016 — 2018', role: 'Unity developer', org: 'YDreams · Arcolabs · Smash Mountain',
       text: 'Barretos Cancer Hospital’s Genesis Mission and the NBA Fan Zone at Rock in Rio; an event-driven adventure-game framework, shipped with the MC Gui game; and the gameplay, retention and monetization of BeJJ, a competitive jiu-jitsu game.' },
     { years: '2011 — 2015', role: 'Co-founder & technical lead', org: 'Clickaê',
-      text: 'Co-founded a coupon startup and grew from coding the site to leading a team of up to five engineers, shipping three site versions and the back-office behind them. After Fnbox acquired it, stayed on as product manager.', tags: ['Team lead', 'Acquired'] },
+      text: 'Co-founded a coupon e-commerce startup and grew from coding the site to leading a team of up to five engineers, shipping three site versions and the back-office behind them. After Fnbox acquired it, stayed on as product manager.', tags: ['Founder', 'E-commerce', 'Team lead', 'Acquired'] },
   ] as Job[],
   education: 'Digital Games at Estácio · Computer Science at UFRJ · VR bootcamp at the Laboratório de Atividades do Amanhã',
   contact: {
     title: 'Contact',
-    location: 'Rio de Janeiro, Brazil',
+    location: 'Rio de Janeiro, Brazil · UTC−3',
     languages: 'Portuguese · English · Spanish',
   },
   footer: 'Built with Astro.',
@@ -187,15 +221,15 @@ const pt: typeof en = {
   meta: {
     title: 'Alberto Assumpção · Tech Lead, Unity e C#',
     description:
-      'Tech lead com mais de 10 anos de Unity e C#. 5 títulos lançados e mais de 20 milhões de jogadores em mobile, PC, console e VR.',
+      'Tech lead com IA no fluxo e mais de 10 anos de Unity e C#, de ponta a ponta, do banco de dados ao negócio. 5 títulos lançados, mais de 20 milhões de jogadores, duas empresas fundadas.',
   },
-  nav: { work: 'Projetos', more: 'Experiência', contact: 'Contato', cv: 'Currículo', cvFile: '/cv/Alberto-Assumpcao-CV-pt.pdf', switchLabel: 'EN', switchHref: '/' },
+  nav: { e2e: 'Ponta a ponta', work: 'Projetos', more: 'Experiência', contact: 'Contato', cv: 'Currículo', cvFile: '/cv/Alberto-Assumpcao-CV-pt.pdf', switchLabel: 'EN', switchHref: '/' },
   hero: {
-    role: 'Tech Lead · Unity e C# · Arquitetura de jogos',
+    role: 'Tech Lead · Unity e C# · IA no fluxo',
     first: 'Alberto',
     last: 'Assumpção',
     lead: 'Eu faço jogos, e os times que fazem jogos.',
-    sub: 'Tech lead com mais de 10 anos de Unity e C#. De um dominó multiplayer na Netflix Games a um motor de física feito à mão pro meu próprio platformer.',
+    sub: 'Tech lead com mais de 10 anos de Unity e C#. Já trabalhei em toda camada, do banco de dados à página da loja, e tive dois negócios em cima disso. Hoje faço tudo com agentes de IA em cada etapa.',
     hint: 'arraste o gancho',
     stats: [
       { value: '10+', label: 'anos de Unity e C#' },
@@ -204,6 +238,37 @@ const pt: typeof en = {
     ],
     shippedAt: 'Trabalhei em',
     platforms: 'Lancei em',
+    aiStack: 'IA no fluxo',
+    aiTools: ['Claude Code', 'MCP', 'Skills de agente', 'Hooks', 'Agentes agendados'],
+  },
+  e2e: {
+    title: 'Ponta a ponta',
+    kicker: 'IA no fluxo · forward-deployed por hábito',
+    lead: 'A IA deixou o generalista perigoso de novo. Já trabalhei em toda camada, do banco de dados à página da loja, e tive negócio em cima disso. Então consigo apontar agentes pro pipeline inteiro, e sei quando eles erram.',
+    fde: 'Sento com quem é dono do problema, transformo regra de negócio em spec, construo de ponta a ponta e fico até rodar em produção.',
+    lane: 'agentes · em toda etapa',
+    stages: [
+      { title: 'Negócio', text: 'Co-fundei um e-commerce de cupons que foi comprado, depois fundei um estúdio de jogos. Captação, contrato com plataforma, papel de produto e de diretor.', tags: ['2× fundador', 'Adquirida', 'ID@Xbox', 'Captação'] },
+      { title: 'Produto e regras', text: 'Pego regra de negócio rápido e transformo em spec que um time, ou um agente, consegue construir. Negocio escopo com diretoria e liderança numa boa.', tags: ['Specs', 'Escopo', 'Stakeholders'] },
+      { title: 'Backend e dados', text: 'Servidores em tempo real em Node.js, apps em PHP e MySQL, relays WebSocket, economia de jogo, IMAP e APIs de redes sociais.', tags: ['Node.js', 'PHP', 'MySQL', 'WebSocket', 'APIs'] },
+      { title: 'Clientes', text: 'Mais de 10 anos de Unity e C# em mobile, desktop, console, VR e projeção ao vivo, além de front-end web.', tags: ['Unity · C#', 'iOS · Android', 'Steam · Xbox', 'Quest', 'Web'] },
+      { title: 'CI/CD e infra', text: 'Infra leve e CI/CD que entregam: testes automatizados, build e upload pra Steam em um clique, deploy estático e de Node, cron.', tags: ['CI/CD', 'GitHub Actions', 'steamcmd', 'Heroku'] },
+      { title: 'Time', text: 'Tech lead hoje: arquitetura, padrões de engenharia, como o time trabalha com IA, e a ponte entre design, produção e código.', tags: ['Liderança', 'Arquitetura', 'Fluxo com IA'] },
+    ],
+    practiceTitle: 'Como eu trabalho com agentes',
+    practices: [
+      { title: 'Engenharia de contexto', text: 'Memória viva do projeto e mais de 20 skills de agente que eu escrevi, uma por domínio (áudio, diálogo, tech art, performance, rig, publishing, assets 3D, trailer), pra toda sessão começar como um sênior do projeto.' },
+      { title: 'Ferramenta, não chat', text: 'Agentes operam as ferramentas de verdade por MCP e CLI: o Unity Editor, o Blender headless, o navegador. Compilam, rodam os testes, entram em Play Mode, tiram print e comparam.' },
+      { title: 'Loop de verificação', text: 'Nada tá pronto até ser checado: teste primeiro nas partes difíceis (57 no solver do gancho), captura de antes e depois, e hooks e regras de permissão que mantêm o agente longe do que ele não pode mexer.' },
+      { title: 'Entregue com agentes', text: 'O CRM de outreach e o agendador de redes do meu estúdio, do primeiro commit à produção em menos de três meses: PHP 8.3, MySQL, Preact, IMAP, cron e as APIs do YouTube, Instagram, Threads e TikTok.' },
+      { title: 'Agentes em segundo plano', text: 'Agentes agendados cuidam do trampo chato de indie: briefing diário de marketing a partir do calendário e das wishlists, rascunhos semanais de post pra comunidade que eu reviso e posto na mão.' },
+      { title: 'Falha documentada', text: 'Um upgrade de pacote da engine fez 15 de 77 escolhas de diálogo matarem a resposta em silêncio, três delas em fim de fase. Auditei os 111 grafos, corrigi a causa e registrei na memória do projeto pra nenhuma sessão repetir.' },
+    ],
+    results: [
+      { value: '20+', label: 'skills de agente que escrevi e mantenho' },
+      { value: '2', label: 'empresas fundadas, uma adquirida' },
+      { value: 'MCP', label: 'Unity, Blender e navegador ligados aos agentes' },
+    ],
   },
   workTitle: 'Projetos',
   cases: [
@@ -322,9 +387,9 @@ const pt: typeof en = {
   moreTitle: 'Experiência',
   jobs: [
     { years: '2025 — hoje', role: 'Technical Lead', org: '762 Interactive', current: true,
-      text: 'Lidero a direção técnica de um jogo de estratégia em desenvolvimento: arquitetura, padrões de engenharia e a ponte entre design, produção e código. Sigo com a mão no Unity.', tags: ['Unity 6', 'Arquitetura', 'Liderança'] },
+      text: 'Lidero a direção técnica de um jogo de estratégia em desenvolvimento: arquitetura, padrões de engenharia, como o time trabalha com agentes de IA, e a ponte entre design, produção e código. Sigo com a mão no Unity.', tags: ['Unity 6', 'Arquitetura', 'Liderança', 'Fluxo com IA'] },
     { years: '2022 — 2025', role: 'Fundador, dev e diretor', org: 'Pink Mango',
-      text: 'Levei o Mangut do zero à Steam: todos os sistemas centrais em Unity, mais roadmap, direção criativa e captação.', tags: ['Steam', 'Xbox', 'Produção'] },
+      text: 'Levei o Mangut do zero à Steam: todos os sistemas centrais em Unity, mais roadmap, direção criativa e captação. Agentes de IA no loop pra código, ferramentas, testes e operação de marketing.', tags: ['Steam', 'Xbox', 'Produção', 'Agentes de IA'] },
     { years: '2023', role: 'Dev Unity C#', org: 'Metaversando',
       text: 'Arquitetei uma plataforma de comunicação multiplayer e multiplataforma com chat de voz, compartilhamento de tela e avatares, ligando Web e Meta Quest 2.', tags: ['Multiplayer', 'VR', 'Web'] },
     { years: '2020 — 2023', role: 'Dev Unity C#', org: 'Okoto Studio',
@@ -338,12 +403,12 @@ const pt: typeof en = {
     { years: '2016 — 2018', role: 'Dev Unity', org: 'YDreams · Arcolabs · Smash Mountain',
       text: 'Missão Gênesis do Hospital de Amor de Barretos e a NBA Fan Zone no Rock in Rio; um framework orientado a eventos pra jogos de aventura, lançado junto com o jogo do MC Gui; e gameplay, retenção e monetização do BeJJ, jogo competitivo de jiu-jitsu.' },
     { years: '2011 — 2015', role: 'Co-fundador e tech lead', org: 'Clickaê',
-      text: 'Co-fundei uma startup de cupons e passei de programar o site a liderar um time de até cinco devs, entregando três versões do site e o back-office por trás. Depois que a Fnbox comprou, fiquei como product manager.', tags: ['Liderança', 'Adquirida'] },
+      text: 'Co-fundei um e-commerce de cupons e passei de programar o site a liderar um time de até cinco devs, entregando três versões do site e o back-office por trás. Depois que a Fnbox comprou, fiquei como product manager.', tags: ['Fundador', 'E-commerce', 'Liderança', 'Adquirida'] },
   ],
   education: 'Jogos Digitais na Estácio · Ciência da Computação na UFRJ · Bootcamp de VR no Laboratório de Atividades do Amanhã',
   contact: {
     title: 'Contato',
-    location: 'Rio de Janeiro, Brasil',
+    location: 'Rio de Janeiro, Brasil · UTC−3',
     languages: 'Português · Inglês · Espanhol',
   },
   footer: 'Feito com Astro.',
