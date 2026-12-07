@@ -42,7 +42,7 @@ const en = {
     shippedAt: 'Worked at',
     platforms: 'Shipped on',
     aiStack: 'AI stack',
-    aiTools: ['Claude Code', 'MCP', 'Agent skills', 'Hooks', 'Scheduled agents'],
+    aiTools: ['Claude Code', 'Deterministic harness', 'MCP', 'Agent skills', 'Hooks', 'Scheduled agents'],
   },
   e2e: {
     title: 'End to end',
@@ -240,7 +240,7 @@ const pt: typeof en = {
     shippedAt: 'Trabalhei em',
     platforms: 'Lancei em',
     aiStack: 'IA no fluxo',
-    aiTools: ['Claude Code', 'MCP', 'Skills de agente', 'Hooks', 'Agentes agendados'],
+    aiTools: ['Claude Code', 'Harness determinístico', 'MCP', 'Skills de agente', 'Hooks', 'Agentes agendados'],
   },
   e2e: {
     title: 'Ponta a ponta',
