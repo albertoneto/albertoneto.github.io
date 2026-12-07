@@ -42,7 +42,7 @@ const en = {
     shippedAt: 'Worked at',
     platforms: 'Shipped on',
     aiStack: 'AI stack',
-    aiTools: ['Claude Code', 'Deterministic harness', 'MCP', 'Agent skills', 'Scheduled agents'],
+    aiTools: ['Claude Code', 'Deterministic harness', 'Context engineering'],
   },
   e2e: {
     title: 'End to end',
@@ -60,22 +60,12 @@ const en = {
     ] as Stage[],
     practiceTitle: 'How I work with agents',
     practices: [
-      { title: 'Context engineering', text: 'Living project memory and 20+ agent skills I wrote, one per domain, so every session starts like a senior on the project.' },
-      { title: 'Tools, not chat', text: 'Agents drive Unity, Blender and the browser through MCP and CLIs: compile, test, play, screenshot, compare.' },
-      { title: 'Deterministic harness', text: 'Agents explore; scripts, hooks, tests and permissions decide. 57 tests on the hook solver, headless Blender for UV, bake and export.' },
+      { title: 'Context engineering', text: 'Living project memory and one skill per domain, so every session starts like a senior on the project.' },
+      { title: 'Deterministic harness', text: 'Agents explore; scripts, hooks, tests and permissions decide. The hook solver sits behind 57 tests.' },
       { title: 'Shipped with agents', text: 'My studio’s outreach CRM and social scheduler, from first commit to production in under three months.' },
-      { title: 'Background agents', text: 'A daily marketing briefing and weekly community-post drafts, which I review and post by hand.' },
       { title: 'Failure, written down', text: 'A package upgrade silently broke 15 of 77 dialogue choices. I audited all 111 graphs, fixed it and wrote it into project memory.' },
     ] as Practice[],
-    radar: {
-      label: 'On my radar',
-      text: 'Linus Torvalds: AI is a tool, and whoever submits owns the code. Uncle Bob: a gauntlet of tests instead of line-by-line review. Same conclusion as mine.',
-    },
-    results: [
-      { value: '20+', label: 'agent skills written' },
-      { value: '2', label: 'companies founded, one acquired' },
-      { value: 'MCP', label: 'Unity, Blender and browser wired to agents' },
-    ],
+    practiceLead: 'Same rules Linus Torvalds and Uncle Bob argue for: whoever submits owns the code, and a gauntlet of tests beats line-by-line review.',
   },
   workTitle: 'Selected work',
   cases: [
@@ -240,7 +230,7 @@ const pt: typeof en = {
     shippedAt: 'Trabalhei em',
     platforms: 'Lancei em',
     aiStack: 'IA no fluxo',
-    aiTools: ['Claude Code', 'Harness determinístico', 'MCP', 'Skills de agente', 'Agentes agendados'],
+    aiTools: ['Claude Code', 'Harness determinístico', 'Engenharia de contexto'],
   },
   e2e: {
     title: 'Ponta a ponta',
@@ -258,22 +248,12 @@ const pt: typeof en = {
     ],
     practiceTitle: 'Como eu trabalho com agentes',
     practices: [
-      { title: 'Engenharia de contexto', text: 'Memória viva do projeto e mais de 20 skills de agente que escrevi, uma por domínio, pra toda sessão começar como um sênior do projeto.' },
-      { title: 'Ferramenta, não chat', text: 'Agentes operam Unity, Blender e navegador por MCP e CLI: compilam, testam, jogam, tiram print e comparam.' },
-      { title: 'Harness determinístico', text: 'O agente explora; scripts, hooks, testes e permissões decidem. 57 testes no solver do gancho, Blender headless pra UV, bake e export.' },
+      { title: 'Engenharia de contexto', text: 'Memória viva do projeto e uma skill por domínio, pra toda sessão começar como um sênior do projeto.' },
+      { title: 'Harness determinístico', text: 'O agente explora; scripts, hooks, testes e permissões decidem. O solver do gancho roda atrás de 57 testes.' },
       { title: 'Entregue com agentes', text: 'O CRM de outreach e o agendador de redes do meu estúdio, do primeiro commit à produção em menos de três meses.' },
-      { title: 'Agentes em segundo plano', text: 'Briefing diário de marketing e rascunhos semanais de post pra comunidade, que eu reviso e posto na mão.' },
       { title: 'Falha documentada', text: 'Um upgrade de pacote quebrou em silêncio 15 de 77 escolhas de diálogo. Auditei os 111 grafos, corrigi e registrei na memória do projeto.' },
     ],
-    radar: {
-      label: 'No meu radar',
-      text: 'Linus Torvalds: IA é ferramenta, e quem envia responde pelo código. Uncle Bob: bateria de testes no lugar de revisão linha a linha. Mesma conclusão que a minha.',
-    },
-    results: [
-      { value: '20+', label: 'skills de agente escritas' },
-      { value: '2', label: 'empresas fundadas, uma adquirida' },
-      { value: 'MCP', label: 'Unity, Blender e navegador ligados aos agentes' },
-    ],
+    practiceLead: 'As mesmas regras que Linus Torvalds e Uncle Bob defendem: quem envia responde pelo código, e bateria de testes vale mais que revisão linha a linha.',
   },
   workTitle: 'Projetos',
   cases: [
